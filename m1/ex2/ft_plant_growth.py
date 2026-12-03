@@ -1,0 +1,26 @@
+class Plant:
+    name: str
+    height: float
+    age_var: int
+    growth_rate: float
+    age_rate: int
+
+    def grow(self):
+        self.height += self.growth_rate
+    def age(self):
+        self.age_var += self.age_rate
+
+def main():
+    rose = Plant()
+    rose.name = "Rose"
+    rose.height = 10.0
+    rose.age_var = 30
+    rose.growth_rate = 0.8
+    rose.age_rate = 1
+    for i in range(10):
+        rose.grow()
+        rose.age()
+        print(f"{rose.name}: {rose.height}cm, {rose.age_var} days old.")
+
+if __name__ == "__main__":
+    main()
