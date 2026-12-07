@@ -2,8 +2,10 @@ class Plant:
     name: str
     height: int
     age: int
+
     def show(self):
         print(f"{self.name}: {self.height}cm, {self.age} days old")
+
 
 def main():
     print("=== Garden Plant Registry ===")
@@ -24,6 +26,7 @@ def main():
     cactus.height = 15
     cactus.age = 120
     cactus.show()
+
 
 if __name__ == "__main__":
     main()

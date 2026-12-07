@@ -5,13 +5,16 @@ class Plant:
         self.height = height
         self.growth_rate = gr
         self.age_rate = ar
+
     name: str
     age_var: int
     height: float
     growth_rate: float
     age_rate: float
+
     def show(self):
         print(f"{self.name}: {self.height}cm, {self.age_var} days old")
+
 
 def main():
     rose = Plant("Rose", 15, 30.0, 0.8, 1.0)
@@ -22,8 +25,9 @@ def main():
     plants = [rose, oak, cactus, sunflower, fern]
     print("=== Plant Factory output ===")
     for p in plants:
-        print("Created: ", end = "")
+        print("Created: ", end="")
         p.show()
+
 
 if __name__ == "__main__":
     main()

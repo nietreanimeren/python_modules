@@ -5,12 +5,13 @@ class Plant:
         self.height = height
         self.age_rate = ar
         self.growth_rate = gr
-    #getters
+
     def get_age(self):
         return self.age
+
     def get_height(self):
         return self.height
-    #setters
+
     def set_age(self, age):
         if age > 0:
             self.age = age
@@ -18,6 +19,7 @@ class Plant:
         else:
             print("Error, age can't be negative")
             print("Age update rejected")
+
     def set_height(self, height):
         if height > 0:
             self.height = height
@@ -26,18 +28,26 @@ class Plant:
             print("Error, height can't be negative")
             print("Height update rejected")
 
+    def show(self):
+        print(f"{self.name}: {self.height}cm, {self.age} days old")
+
+
 class Flower(Plant):
     color: int
     has_bloomed: bool
+
     def bloom(self):
         self.has_bloomed = True
     super().__init__()
 
+
 class Tree(Plant):
     trunk_diameter: float
     producing_shade: bool
+
     def produce_shade(self):
         self.producing_shade = True
+
 
 class Vegetable(Plant):
     harvest_season: bool

@@ -7,8 +7,10 @@ class Plant:
 
     def grow(self):
         self.height += self.growth_rate
+
     def age(self):
         self.age_var += self.age_rate
+
 
 def main():
     rose = Plant()
@@ -21,6 +23,7 @@ def main():
         rose.grow()
         rose.age()
         print(f"{rose.name}: {rose.height}cm, {rose.age_var} days old.")
+
 
 if __name__ == "__main__":
     main()
