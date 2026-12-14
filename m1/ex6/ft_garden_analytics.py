@@ -46,7 +46,7 @@ class Plant:
         return age > 365
 
     @classmethod
-    def create_anonymous(cls) -> Plant:
+    def create_anonymous(cls) -> None:
         return Plant("Unknown plant", 0, 0, 0, 0)
 
     class Statistics:
@@ -122,12 +122,11 @@ def main() -> None:
     print(f"Is 30 days more than a year? -> {Plant.check_age(30)}")
     print(f"Is 400 days more than year? -> {Plant.check_age(400)}\n")
     print("=== Flower")
-    rose = Flower("Rose", 10, 15.0, 1, 1, "red")
+    rose = Flower("Rose", 10, 15.0, 1, 8, "red")
     rose.show()
     rose.display_stats()
     print("[asking the rose to grow and bloom]")
-    for _ in range(7):
-        rose.grow()
+    rose.grow()
     rose.bloom()
     rose.show()
     rose.display_stats()
