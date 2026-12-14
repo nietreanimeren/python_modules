@@ -1,5 +1,5 @@
 class Plant:
-    def __init__(self, name, age_var, height, gr, ar):
+    def __init__(self, name, age_var, height, gr, ar) -> None:
         self.name = name
         self.age_var = age_var
         self.height = height
@@ -12,11 +12,11 @@ class Plant:
     growth_rate: float
     age_rate: float
 
-    def show(self):
+    def show(self) -> None:
         print(f"{self.name}: {self.height}cm, {self.age_var} days old")
 
 
-def main():
+def main() -> None:
     rose = Plant("Rose", 15, 30.0, 0.8, 1.0)
     oak = Plant("Oak", 200, 15.0, 0.5, 1.0)
     cactus = Plant("Cactus", 173, 15.5, 0.7, 1.0)

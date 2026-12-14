@@ -5,14 +5,14 @@ class Plant:
     growth_rate: float
     age_rate: int
 
-    def grow(self):
+    def grow(self) -> None:
         self.height += self.growth_rate
 
-    def age(self):
+    def age(self) -> None:
         self.age_var += self.age_rate
 
 
-def main():
+def main() -> None:
     rose = Plant()
     rose.name = "Rose"
     rose.height = 10.0

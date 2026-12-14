@@ -3,11 +3,11 @@ class Plant:
     height: int
     age: int
 
-    def show(self):
+    def show(self) -> None:
         print(f"{self.name}: {self.height}cm, {self.age} days old")
 
 
-def main():
+def main() -> None:
     print("=== Garden Plant Registry ===")
     rose = Plant()
     rose.name = "Rose"

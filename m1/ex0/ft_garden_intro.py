@@ -1,4 +1,4 @@
-def main():
+def main() -> None:
     plant = "Rose"
     height = "25cm"
     age = "30 Days"
