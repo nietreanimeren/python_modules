@@ -1,12 +1,13 @@
 def garden_operations(operation_number) -> None:
     if operation_number == 0:
         a = int("abc")
+        print(a)
     if operation_number == 1:
         a = 20 / 0
     if operation_number == 2:
         open("hello.txt")
     if operation_number == 3:
-        print ("hello" + 123)
+        print("hello" + 123)
     else:
         return
 
