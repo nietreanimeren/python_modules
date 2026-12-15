@@ -25,7 +25,7 @@ def gen_player_achievements() -> set[str]:
     return set(random.sample(list(achievement_list), rand))
 
 
-def main():
+def main() -> None:
     print("=== Achievement Tracker System ===")
     aa = gen_player_achievements()
     ba = gen_player_achievements()

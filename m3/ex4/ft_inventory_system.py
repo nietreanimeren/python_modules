@@ -1,9 +1,9 @@
 import sys
 
-inventory = {}
+inventory: dict[str | None, int] = {}
 
 
-def parse_args():
+def parse_args() -> None:
     args = sys.argv[1:]
     try:
         for arg in args:
@@ -21,7 +21,7 @@ def parse_args():
     print(f"Got inventory: {inventory}")
 
 
-def main():
+def main() -> None:
     print("=== Inventory System Analysis ===")
     parse_args()
     items = []

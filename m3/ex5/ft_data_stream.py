@@ -23,7 +23,7 @@ actions = [
 ]
 
 
-def gen_event() -> Generator[tuple(str, str)]:
+def gen_event() -> Generator[tuple[str, str]]:
     while True:
         yield (random.choice(names), random.choice(actions))
 
@@ -36,7 +36,7 @@ def consume_event(streams) -> Generator:
         yield element
 
 
-def main():
+def main() -> None:
     print("=== Game Data Stream Processor ===")
     stream = gen_event()
     streams = []

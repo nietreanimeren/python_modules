@@ -12,7 +12,7 @@ initial = [
 ]
 
 
-def main():
+def main() -> None:
     print("=== Game Data Alchemist ===\n")
     print(f"Initial list of players: {initial}")
     cl = [name.capitalize() for name in initial]

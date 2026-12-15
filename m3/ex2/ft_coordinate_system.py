@@ -1,7 +1,7 @@
 import math
 
 
-def read_coords():
+def read_coords() -> tuple[float, float, float]:
     while True:
         raw = input("Enter new coordinates as floats in format 'x,y,z': ")
         try:
@@ -13,7 +13,7 @@ def read_coords():
             print("Invalid syntax")
 
 
-def get_player_pos():
+def get_player_pos() -> None:
     print("Get a first set of coordinates")
     c1 = read_coords()
     print(f"Got a first tuple: {c1}")

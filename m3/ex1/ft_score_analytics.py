@@ -4,7 +4,7 @@ import sys
 E = f"No Scores Provided. Usage: python3 {sys.argv[0]} <score1> <score2> ..."
 
 
-def main():
+def main() -> None:
     print("=== Player Score Analytics ===")
     args = sys.argv[1:]
     if len(args) == 0:
