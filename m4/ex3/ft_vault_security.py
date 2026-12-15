@@ -1,4 +1,5 @@
-def secure_archive(f: str, a: int | None, c: str | None) -> tuple[bool, str]:
+def secure_archive(f: str, a: int | None,
+                   c: str | None) -> tuple[bool, str]:
     try:
         if a == 1:
             with open(f, "r") as file:
@@ -11,7 +12,7 @@ def secure_archive(f: str, a: int | None, c: str | None) -> tuple[bool, str]:
                     return (True, "Content successfully written to new file")
         return (False, "Invalid action")
     except Exception as e:
-        return (False, e)
+        return (False, str(e))
 
 
 def main() -> None:
