@@ -8,8 +8,8 @@ def garden_operations(operation_number) -> None:
             print(f"Caught ValueError: {e}")
     if operation_number == 1:
         try:
-            a = 20 / 0
-            print(a)
+            a = 20
+            print(a / 0)
         except ZeroDivisionError as e:
             print(f"Caught ZeroDivisionError: {e}")
     if operation_number == 2:
@@ -19,8 +19,8 @@ def garden_operations(operation_number) -> None:
             print(f"Caught FileNotFoundError: {e}")
     if operation_number == 3:
         try:
-            a = "hello" + 123
-            print(a)
+            b = "hello"
+            print(b + 123)
         except TypeError as e:
             print(f"Caught TypeError: {e}")
     if 0 > operation_number or 4 <= operation_number:

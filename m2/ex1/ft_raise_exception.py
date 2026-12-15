@@ -1,10 +1,9 @@
 def input_temperature(temp_str) -> int:
-    if 0 <= int(temp_str) <= 40:
-        return int(temp_str)
     if int(temp_str) > 40:
         raise ValueError(f"{temp_str}°C is too hot for plants (max 40°C)")
     if int(temp_str) < 0:
         raise ValueError(f"{temp_str}°C is too cold for plants (min 0°C)")
+    return int(temp_str)
 
 
 def test_temperature(input) -> None:
