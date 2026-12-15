@@ -6,10 +6,10 @@ class Plant:
         self.age_rate = ar
         self.growth_rate = gr
 
-    def get_age(self) -> None:
+    def get_age(self) -> int:
         return self.age
 
-    def get_height(self) -> None:
+    def get_height(self) -> float:
         return self.height
 
     def set_age(self, age) -> None:

@@ -46,7 +46,7 @@ class Plant:
         return age > 365
 
     @classmethod
-    def create_anonymous(cls) -> None:
+    def create_anonymous(cls) -> Plant:
         return Plant("Unknown plant", 0, 0, 0, 0)
 
     class Statistics:
@@ -55,7 +55,7 @@ class Plant:
             self._age_count = 0
             self._show_count = 0
 
-    def display_stats(self):
+    def display_stats(self) -> None:
         print(f"Statistics for {self.name}")
         print(f"{self._stats._grow_count} grow, {self._stats._age_count} age,"
               f" {self._stats._show_count} show")
