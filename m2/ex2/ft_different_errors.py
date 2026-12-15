@@ -1,39 +1,31 @@
 def garden_operations(operation_number) -> None:
-    print(f"Testing operation {operation_number}...")
     if operation_number == 0:
-        try:
-            a = int("abc")
-            print(a)
-        except ValueError as e:
-            print(f"Caught ValueError: {e}")
+        a = int("abc")
     if operation_number == 1:
-        try:
-            a = 20
-            print(a / 0)
-        except ZeroDivisionError as e:
-            print(f"Caught ZeroDivisionError: {e}")
+        a = 20 / 0
     if operation_number == 2:
-        try:
-            open("hello.txt")
-        except FileNotFoundError as e:
-            print(f"Caught FileNotFoundError: {e}")
+        open("hello.txt")
     if operation_number == 3:
-        try:
-            b = "hello"
-            print(b + 123)
-        except TypeError as e:
-            print(f"Caught TypeError: {e}")
-    if 0 > operation_number or 4 <= operation_number:
-        print("Operation completed successfully")
-    return
+        print ("hello" + 123)
+    else:
+        return
 
 
 def test_error_types() -> None:
-    garden_operations(0)
-    garden_operations(1)
-    garden_operations(2)
-    garden_operations(3)
-    garden_operations(4)
+    for i in range(5):
+        print(f"Testing operation number {i}...")
+        try:
+            garden_operations(i)
+        except ValueError as e:
+            print(f"Caught ValueError: {e}")
+        except ZeroDivisionError as e:
+            print(f"Caught ZeroDivisionError: {e}")
+        except FileNotFoundError as e:
+            print(f"Caught FileNotFoundError: {e}")
+        except TypeError as e:
+            print(f"Caught TypeError: {e}")
+    print("Operation completed successfully!\n")
+    print("All error types tested successfully!")
 
 
 def main():

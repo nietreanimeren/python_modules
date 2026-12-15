@@ -1,21 +1,21 @@
 class GardenError(Exception):
-    def __init__(self, message):
-        self.message = message
+    def __init__(self, message) -> None:
+        self.message = "Unknown Garden Error"
 
 
 class PlantError(GardenError):
-    def __init__(self, message):
+    def __init__(self, message) -> None:
         super().__init__(message)
         self.message = "Unknown plant error"
 
 
 class WaterError(GardenError):
-    def __init__(self, message):
+    def __init__(self, message) -> None:
         super().__init__(message)
         self.message = "Unknown water error"
 
 
-def main():
+def main() -> None:
     print("=== Custom Garden Errors Demo ===\n")
     is_wilting = True
     if is_wilting:
