@@ -41,8 +41,9 @@ def main() -> None:
             most = item
         if least is None or quantity < inventory[least]:
             least = item
-    print(f"Item most abundant: {most} with quantity {inventory[most]}")
-    print(f"Item least abundant: {least} with quantity {inventory[least]}")
+    if len(inventory.items()) != 0:
+        print(f"Item most abundant: {most} with quantity {inventory[most]}")
+        print(f"Item least abundant: {least} with quantity {inventory[least]}")
     inventory.update({"magic_item": 1})
     print(f"Updated inventory: {inventory}")
 

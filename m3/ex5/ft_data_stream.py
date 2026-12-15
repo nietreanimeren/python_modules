@@ -23,7 +23,7 @@ actions = [
 ]
 
 
-def gen_event() -> Generator[tuple[str, str]]:
+def gen_event() -> Generator[tuple[str, str], None, None]:
     while True:
         yield (random.choice(names), random.choice(actions))
 
