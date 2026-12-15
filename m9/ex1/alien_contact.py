@@ -1,7 +1,7 @@
 from datetime import datetime
 from enum import Enum
-from typing import Self
 from pydantic import BaseModel, Field, ValidationError, model_validator
+from typing_extensions import Self
 
 
 class ContactType(Enum):
@@ -33,7 +33,7 @@ class AlienContact(BaseModel):
             and self.contact_type is ContactType.TELEPATHIC
         ):
             raise ValueError("Telepathic contact requires"
-                             "at least 3 witnesses")
+                             " at least 3 witnesses")
         if self.signal_strength > 7.0 and self.message_received is None:
             raise ValueError("Strong signals (> 7.0)"
                              "should include received messages")
@@ -80,7 +80,7 @@ def main() -> None:
             is_verified=True
         )
     except ValidationError as err:
-        print(f"Expected validation error:\n{err.errors()[0]["msg"]}")
+        print(f"Expected validation error:\n{err.errors()[0]['msg']}")
 
 
 if __name__ == "__main__":

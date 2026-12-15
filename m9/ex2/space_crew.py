@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import Self
+from typing_extensions import Self
 from pydantic import BaseModel, ValidationError, Field, model_validator
 from pydantic.types import datetime
 
