@@ -7,7 +7,7 @@ def main() -> None:
     if len(sys.argv) == 1:
         print("No arguments received!")
     else:
-        print(f"Arguments received: {len(sys.argv)}")
+        print(f"Arguments received: {len(sys.argv) - 1}")
         total = 1
         for arg in sys.argv[1:]:
             print(f"Argument {total}: {arg}")
