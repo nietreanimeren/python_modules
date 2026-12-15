@@ -14,7 +14,7 @@ def main() -> None:
             file = open(filename)
             print("---\n\n")
             for line in file:
-                print(f"{pf}{lc:03}] {line.strip("\n")}")
+                print(f"{pf}{lc:03}] {line.strip()}")
                 lc += 1
                 lines.append(line)
             print("\n---")
@@ -24,7 +24,7 @@ def main() -> None:
             print("---\n")
             lc = 1
             for line in lines:
-                print(f"{pf}{lc:03}] {"".join([line.strip("\n"), "#"])}")
+                print(f"{pf}{lc:03}] {''.join([line.strip(), '#'])}")
                 lc += 1
             lc = 1
             sys.stdout.write("\nEnter new file name (or empty): ")

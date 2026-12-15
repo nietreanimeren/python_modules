@@ -12,7 +12,7 @@ def main() -> None:
             file = open(filename, "r")
             print("---\n\n")
             for line in file:
-                print(f"[FRAGMENT 00{line_count}] {line.strip("\n")}")
+                print(f"[FRAGMENT 00{line_count}] {line.strip()}")
                 line_count += 1
             print("\n\n---")
         except Exception as e:
