@@ -22,7 +22,8 @@ def main() -> None:
     for i in range(10):
         rose.grow()
         rose.age()
-        print(f"{rose.name}: {rose.height}cm, {rose.age_var} days old.")
+        print(f"{rose.name}: {round(rose.height, 1)}cm,"
+              f" {rose.age_var} days old.")
 
 
 if __name__ == "__main__":
