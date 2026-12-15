@@ -1,0 +1,155 @@
+from enum import Enum
+from typing import Self
+from pydantic import BaseModel, ValidationError, Field, model_validator
+from pydantic.types import datetime
+
+
+class Rank(Enum):
+    CADET = 'cadet'
+    OFFICER = 'officer'
+    LIEUTENANT = 'lieutenant'
+    CAPTAIN = 'captain'
+    COMMANDER = 'commander'
+
+
+class CrewMember(BaseModel):
+    member_id: str = Field(min_length=3, max_length=10)
+    name: str = Field(min_length=2, max_length=50)
+    rank: Rank = Field(...)
+    age: int = Field(ge=18, le=80)
+    specialization: str = Field(min_length=3, max_length=30)
+    years_experience: int = Field(ge=0, le=50)
+    is_active: bool = Field(default=True)
+
+
+class SpaceMission(BaseModel):
+    mission_id: str = Field(min_length=5, max_length=50)
+    mission_name: str = Field(min_length=3, max_length=100)
+    destination: str = Field(min_length=3, max_length=50)
+    launch_date: str | datetime = Field(...)
+    duration_days: int = Field(ge=1, le=3650)
+    crew: list[CrewMember] = Field(min_length=1, max_length=12)
+    mission_status: str = Field(default="planned")
+    budget_millions: float = Field(ge=1.0, le=10000.0)
+
+    @model_validator(mode='after')
+    def check(self) -> Self:
+        experienced_crew = []
+        if not self.mission_id.startswith('M'):
+            raise ValueError("Mission ID must start with 'M'")
+        if not any(member.rank in (Rank.COMMANDER, Rank.CAPTAIN) for
+                   member in self.crew):
+            raise ValueError("Must have at least one Commander or Captain")
+        for member in self.crew:
+            if not member.is_active:
+                raise ValueError("All crew members must be active")
+            if member.years_experience >= 5:
+                experienced_crew.append(member)
+        if len(experienced_crew) < len(self.crew) and self.duration_days > 365:
+            raise ValueError("Not enough experienced crew members"
+                             "for long mission")
+        return self
+
+
+def main() -> None:
+    sarah = CrewMember(
+        member_id="SCONNOR",
+        name="Sarah Connor",
+        rank=Rank.COMMANDER,
+        age=23,
+        specialization="Mission Control",
+        years_experience=6,
+        is_active=True
+    )
+    john = CrewMember(
+        member_id="JSMITH",
+        name="John Smith",
+        rank=Rank.LIEUTENANT,
+        age=42,
+        specialization="Navigation",
+        years_experience=10,
+        is_active=True
+    )
+    alice = CrewMember(
+        member_id="AJOHNSON",
+        name="Alice Johnson",
+        rank=Rank.OFFICER,
+        age=36,
+        specialization="Engineering",
+        years_experience=15,
+        is_active=True
+    )
+    crew = [sarah, john, alice]
+    print("Space Mission Crew Validation")
+    try:
+        print("======================================")
+        print("Valid mission created:")
+        mission = SpaceMission(
+            mission_id="M2024_MARS",
+            mission_name="Mars Colony Establishment",
+            destination="Mars",
+            launch_date=datetime.now(),
+            duration_days=900,
+            crew=crew,
+            mission_status="planned",
+            budget_millions=2500
+        )
+        print(f"Mission: {mission.mission_name}")
+        print(f"ID: {mission.mission_id}")
+        print(f"Destination: {mission.destination}")
+        print(f"Duration: {mission.duration_days} days")
+        print(f"Budget: ${mission.budget_millions}M")
+        print(f"Crew Size: {len(mission.crew)}")
+        print("Crew Members:")
+        for mem in crew:
+            print(f"- {mem.name} ({mem.rank.value}) - {mem.specialization}")
+        print("\n======================================")
+    except ValidationError as err:
+        print(err.errors()[0]["msg"])
+
+    sarah = CrewMember(
+        member_id="SCONNOR",
+        name="Sarah Connor",
+        rank=Rank.OFFICER,
+        age=23,
+        specialization="Mission Control",
+        years_experience=6,
+        is_active=True
+    )
+    john = CrewMember(
+        member_id="JSMITH",
+        name="John Smith",
+        rank=Rank.LIEUTENANT,
+        age=42,
+        specialization="Navigation",
+        years_experience=10,
+        is_active=True
+    )
+    alice = CrewMember(
+        member_id="AJOHNSON",
+        name="Alice Johnson",
+        rank=Rank.OFFICER,
+        age=36,
+        specialization="Engineering",
+        years_experience=15,
+        is_active=True
+    )
+    crew = [sarah, john, alice]
+    try:
+        print("Expected validation error:")
+        mission = SpaceMission(
+            mission_id="M2024_MARS",
+            mission_name="Mars Colony Establishment",
+            destination="Mars",
+            launch_date=datetime.now(),
+            duration_days=900,
+            crew=crew,
+            mission_status="planned",
+            budget_millions=2500
+        )
+    except ValidationError:
+        print("Mission must have at least one Commander or Captain")
+
+
+if __name__ == "__main__":
+    main()
