@@ -15,7 +15,7 @@ def test_temperature(input) -> None:
         print(f"Caught input_temperature error: {e}")
 
 
-def main():
+def main() -> None:
     print("=== Garden Temperature Checker ===\n")
     test_temperature(25)
     print()
