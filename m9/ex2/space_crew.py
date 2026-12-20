@@ -15,7 +15,7 @@ class Rank(Enum):
 class CrewMember(BaseModel):
     member_id: str = Field(min_length=3, max_length=10)
     name: str = Field(min_length=2, max_length=50)
-    rank: Rank = Field(...)
+    rank: Rank
     age: int = Field(ge=18, le=80)
     specialization: str = Field(min_length=3, max_length=30)
     years_experience: int = Field(ge=0, le=50)
@@ -26,7 +26,7 @@ class SpaceMission(BaseModel):
     mission_id: str = Field(min_length=5, max_length=50)
     mission_name: str = Field(min_length=3, max_length=100)
     destination: str = Field(min_length=3, max_length=50)
-    launch_date: str | datetime = Field(...)
+    launch_date: str | datetime
     duration_days: int = Field(ge=1, le=3650)
     crew: list[CrewMember] = Field(min_length=1, max_length=12)
     mission_status: str = Field(default="planned")
@@ -45,9 +45,12 @@ class SpaceMission(BaseModel):
                 raise ValueError("All crew members must be active")
             if member.years_experience >= 5:
                 experienced_crew.append(member)
-        if len(experienced_crew) < len(self.crew) and self.duration_days > 365:
+        if (
+            len(experienced_crew) < len(self.crew) / 2
+            and self.duration_days > 365
+        ):
             raise ValueError("Not enough experienced crew members"
-                             "for long mission")
+                             " for long mission")
         return self
 
 

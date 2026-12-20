@@ -29,7 +29,7 @@ def test_error_types() -> None:
     print("All error types tested successfully!")
 
 
-def main():
+def main() -> None:
     print("=== Garden Error Types Demo ===")
     test_error_types()
 

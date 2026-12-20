@@ -1,18 +1,18 @@
 class GardenError(Exception):
-    def __init__(self, message) -> None:
-        self.message = "Unknown Garden Error"
+    def __init__(self, message="Unknown Garden Error") -> None:
+        self.message = message
 
 
 class PlantError(GardenError):
-    def __init__(self, message) -> None:
+    def __init__(self, message="Unknown plant error") -> None:
         super().__init__(message)
-        self.message = "Unknown plant error"
+        self.message = message
 
 
 class WaterError(GardenError):
-    def __init__(self, message) -> None:
+    def __init__(self, message="Unknown water error") -> None:
         super().__init__(message)
-        self.message = "Unknown water error"
+        self.message = message
 
 
 def main() -> None:
