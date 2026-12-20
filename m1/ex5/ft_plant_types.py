@@ -1,16 +1,16 @@
 class Plant:
     def __init__(self, name, years, height, ar, gr) -> None:
-        self.name = name
+        self._name = name
         self._age = years
-        self.height = height
-        self.age_rate = ar
-        self.growth_rate = gr
+        self._height = height
+        self._age_rate = ar
+        self._growth_rate = gr
 
     def get_age(self) -> int:
         return self._age
 
     def get_height(self) -> float:
-        return self.height
+        return self._height
 
     def set_age(self, age) -> None:
         if age > 0:
@@ -22,39 +22,39 @@ class Plant:
 
     def set_height(self, height) -> None:
         if height > 0:
-            self.height = height
+            self._height = height
             # print(f"Height updated: {self.height}cm")
         else:
             print("Error, height can't be negative")
             print("Height update rejected")
 
     def age(self) -> None:
-        self.set_age(self.get_age() + self.age_rate)
+        self.set_age(self.get_age() + self._age_rate)
 
     def grow(self) -> None:
-        self.set_height(self.get_height() + self.growth_rate)
+        self.set_height(self.get_height() + self._growth_rate)
 
     def show(self) -> None:
-        print(f"{self.name}: {round(self.get_height(), 1)}cm, "
+        print(f"{self._name}: {round(self.get_height(), 1)}cm, "
               f"{round(self.get_age(), 1)} days old")
 
 
 class Flower(Plant):
     def __init__(self, name, years, height, ar, gr, color, has_bloomed=False):
         super().__init__(name, years, height, ar, gr)
-        self.color = color
-        self.has_bloomed = has_bloomed
+        self._color = color
+        self._has_bloomed = has_bloomed
 
     def bloom(self) -> None:
-        self.has_bloomed = True
+        self._has_bloomed = True
 
     def show(self) -> None:
         super().show()
-        print(f"Color: {self.color}")
-        if not self.has_bloomed:
-            print(f"{self.name} has not bloomed yet")
+        print(f"Color: {self._color}")
+        if not self._has_bloomed:
+            print(f"{self._name} has not bloomed yet")
         else:
-            print(f"{self.name} is blooming beautifully!")
+            print(f"{self._name} is blooming beautifully!")
 
 
 class Tree(Plant):
@@ -66,7 +66,7 @@ class Tree(Plant):
 
     def produce_shade(self) -> None:
         self.producing_shade = True
-        print(f"Tree {self.name} is now producing shade of "
+        print(f"Tree {self._name} is now producing shade of "
               f"{self.get_height()}cm"
               f" long and {self.trunk_diameter}cm wide.")
 
