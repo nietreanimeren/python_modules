@@ -8,10 +8,10 @@ reagents = [
 
 missing = []
 
-def import_reagents(name: str) -> None:
+def import_reagents(name: str) -> str | None:
     try:
         reagent = importlib.import_module(name)
-    except ImportError:
+    except ImportError as e:
         return None
     return getattr(reagent, "__version__", "unknown")
 
