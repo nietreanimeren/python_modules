@@ -6,12 +6,14 @@ reagents = [
     "numpy"
 ]
 
-missing = []
+
+missing: list[str] = []
+
 
 def import_reagents(name: str) -> str | None:
     try:
         reagent = importlib.import_module(name)
-    except ImportError as e:
+    except ImportError:
         return None
     return getattr(reagent, "__version__", "unknown")
 

@@ -37,18 +37,51 @@ def load_config() -> None:
     print("ORACLE STATUS: Consulting the configuration...\n")
     try:
         load_dotenv()
-        matrix_mode = os.getenv("MATRIX_MODE")
+        matrix_mode = os.getenv("MATRIX_MODE", "development")
         database = os.getenv("DATABASE_URL")
         api = os.getenv("API_KEY")
         log = os.getenv("LOG_LEVEL")
         zion = os.getenv("ZION_ENDPOINT")
+        missing = False
+        print()
+        print("ORACLE STATUS: Consulting the configuration...")
+        print()
         print("Configuration loaded:")
         print(f"Mode: {matrix_mode}")
-        print(f"Database: {database}")
-        print(f"API Access: {api}")
+        if database:
+            print("Database: Connected to local instance")
+        else:
+            print("Database was unable to connect to local instance!")
+            missing = True
+        if api:
+            print("API Access: Authenticated")
+        else:
+            print("Missing API Access!")
+            missing = True
         print(f"Log Level: {log}")
-        print(f"Remote Network: {zion}")
-
+        if zion:
+            print("Remote Network: Online")
+        else:
+            print("No Remote Network provided!")
+            missing = True
+        print()
+        if matrix_mode == "development":
+            print("Running on Development Mode")
+            print("Checking for any missing keys...")
+            if missing:
+                print("Work in progress missing keys are fine!")
+            else:
+                print("Nothing's missing!")
+        elif matrix_mode == "production":
+            print("Running on Production Mode")
+            print("Checking for any missing keys...")
+            if missing:
+                print("Production mode requires all keys to work properly!")
+            else:
+                print("Nothing's missing!")
+        else:
+            print("Invalid Mode!")
+            print("MATRIX_MODE should be 'production' or 'development'")
         print("\nConfiguration security check:")
         report(check_hardcoded_secrets(),
                "No hardcoded secrets found",
